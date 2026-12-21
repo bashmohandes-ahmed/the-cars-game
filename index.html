@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>The Cars Game — Open City</title>
+<meta name="description" content="The Cars Game: 3D drivingD in an open city — get out and drive any car, police chases and delivery missions, right in your browser.">
+<link rel="stylesheet" href="css/style.css?v=20261221-english">
+</head>
+<body>
+<div id="game"></div>
+
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <div id="stars" title="Wanted level">☆☆☆☆☆</div>
+    <div id="money">$0</div>
+    <div id="clock">11:30</div>
+    <div id="health" title="Car condition"><i id="health-fill"></i></div>
+  </div>
+  <canvas id="minimap" width="170" height="170"></canvas>
+  <div id="mission"></div>
+  <div id="speedo"><span id="speed">0</span><small>km/h</small></div>
+  <div id="prompt" class="hidden"></div>
+  <div id="busted" class="hidden"><span>Police are busting you!</span><div class="bar"><i id="busted-fill"></i></div></div>
+  <div id="toast" class="hidden"></div>
+</div>
+
+<div id="touch" class="hidden">
+  <div class="cluster left">
+    <button data-k="left">◀</button><button data-k="right">▶</button>
+  </div>
+  <div class="cluster right">
+    <button data-k="up" class="big">▲</button><button data-k="down">▼</button>
+    <button data-k="action" class="act">E</button><button data-k="drift">DRIFT</button>
+  </div>
+</div>
+
+<div id="start">
+  <div class="panel">
+    <div class="badge">Open City · 3D</div>
+    <h1>The Cars Game</h1>
+    <p class="tag">Drive the streets of a sunny seaside city with palm trees and glass towers. Get out of your car and drive any other car,
+    run delivery, taxi and race missions, repair and repaint your car at the garage, and escape the police when the stars light up.</p>
+    <div class="controls">
+      <div><kbd>W A S D</kbd><span>Drive / Walk</span></div>
+      <div><kbd>Space</kbd><span>Handbrake & drift / Jump on foot</span></div>
+      <div><kbd>E</kbd><span>Exit / Enter car</span></div>
+      <div><kbd>Shift</kbd><span>Run on foot</span></div>
+      <div><kbd>C</kbd><span>Change camera</span></div>
+      <div><kbd>T</kbd><span>Day / Sunset / Night</span></div>
+      <div><kbd>R</kbd><span>Radio</span></div>
+      <div><kbd>G</kbd><span>Garage: repair & paint</span></div>
+      <div><kbd>P</kbd><span>Pause</span></div>
+    </div>
+    <button id="play">▶ Start Playing</button>
+    <p class="note">Works on desktop and mobile — No download needed.</p>
+  </div>
+</div>
+
+<div id="garage" class="hidden"><div class="panel small">
+  <h2>Repair & Paint Garage 🔧</h2>
+  <p id="garage-info"></p>
+  <p class="tag" style="font-size:15px;margin:8px 0">Pick a paint color for $150$ — Press a number from 1 to 6</p>
+  <div id="swatches">
+    <span style="background:#d63c2f">1</span><span style="background:#2471c8">2</span>
+    <span style="background:#f5b041">3</span><span style="background:#229954">4</span>
+    <span style="background:#7d3c98">5</span><span style="background:#101216">6</span>
+  </div>
+  <button id="garage-close">Close (G)</button>
+</div></div>
+<div id="paused" class="hidden"><div class="panel small"><h2>Pause</h2><button id="resume">Resume</button></div></div>
+<div id="busted-screen" class="hidden"><div class="panel small"><h2 class="red">BUSTED!</h2><p id="busted-text"></p><button id="restart">Play Again</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/audio.js?v=20261221-english"></script>
+<script src="js/world.js?v=20261221-english"></script>
+<script src="js/vehicles.js?v=20261221-english"></script>
+<script src="js/people.js?v=20261221-english"></script>
+<script src="js/main.js?v=20261221-english"></script>
+</body>
+</html>
