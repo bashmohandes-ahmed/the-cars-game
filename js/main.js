@@ -33,9 +33,19 @@
   var SAVE_KEY = 'neon-city-drive-save-v1', saved = null, saveTimer = 0;
   function loadSave() {
     try { saved = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { saved = null; }
-    if (saved) {
-      money = saved.money || 0; wanted = clamp(saved.wanted || 0, 0, 5);
-      missionsDone = saved.missionsDone || 0; dayMode = saved.dayMode || 0;
+    if (saved && typeof saved === 'object') {
+      // Validate every field: a hand-edited/corrupt save must not be
+      // able to inject NaN money, a wanted level of 99, or dayMode 7
+      // (which would break the day/night cycle indexing).
+      money = Number.isFinite(saved.money) ? Math.max(0, Math.floor(saved.money)) : 0;
+      wanted = clamp(Number.isFinite(saved.wanted) ? saved.wanted : 0, 0, 5);
+      missionsDone = Number.isFinite(saved.missionsDone)
+        ? Math.max(0, Math.floor(saved.missionsDone)) : 0;
+      dayMode = [0, 1, 2].includes(saved.dayMode) ? saved.dayMode : 0;
+      if (!Number.isFinite(saved.carColor)) saved.carColor = null;
+      if (!Number.isFinite(saved.health)) saved.health = null;
+    } else {
+      saved = null;
     }
   }
   function saveGame() {
@@ -366,6 +376,13 @@
       if (e.code === 'KeyR') { if (busted) restart(); else toast(GameAudio.cycleRadio()); }
     });
     addEventListener('keyup', function (e) { keys[e.code] = false; });
+    // If the window loses focus mid-press, keyup never arrives and the
+    // car would drive itself forever; clear all keys on blur/hide.
+    function clearKeys() { keys = {}; }
+    addEventListener('blur', clearKeys);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) clearKeys();
+    });
     document.querySelectorAll('#touch button').forEach(function (btn) {
       var k = btn.dataset.k;
       var code = { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD', drift: 'Space' }[k];
@@ -374,6 +391,7 @@
         if (k === 'action') toggleEnterExit(); else keys[code] = true;
       }, { passive: false });
       btn.addEventListener('touchend', function (e) { e.preventDefault(); if (code) keys[code] = false; }, { passive: false });
+      btn.addEventListener('touchcancel', function () { if (code) keys[code] = false; });
     });
     $('play').onclick = startGame;
     $('resume').onclick = togglePause;
