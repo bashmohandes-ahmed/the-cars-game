@@ -2,9 +2,9 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Cars Game — Open City</title>
-<meta name="description" content="The Cars Game: 3D drivingD in an open city — get out and drive any car, police chases and delivery missions, right in your browser.">
+<meta name="description" content="The Cars Game: 3D driving in an open city — get out and drive any car, police chases and delivery missions, right in your browser.">
 <link rel="stylesheet" href="css/style.css?v=20261221-english">
 </head>
 <body>
@@ -12,26 +12,26 @@
 
 <div id="hud" class="hidden">
   <div id="topbar">
-    <div id="stars" title="Wanted level">☆☆☆☆☆</div>
+    <div id="stars" title="Wanted level" role="img" aria-label="Wanted level">☆☆☆☆☆</div>
     <div id="money">$0</div>
     <div id="clock">11:30</div>
-    <div id="health" title="Car condition"><i id="health-fill"></i></div>
+    <div id="health" title="Car condition" role="img" aria-label="Car condition"><i id="health-fill"></i></div>
   </div>
-  <canvas id="minimap" width="170" height="170"></canvas>
+  <canvas id="minimap" width="170" height="170" role="img" aria-label="Minimap"></canvas>
   <div id="mission"></div>
   <div id="speedo"><span id="speed">0</span><small>km/h</small></div>
   <div id="prompt" class="hidden"></div>
   <div id="busted" class="hidden"><span>Police are busting you!</span><div class="bar"><i id="busted-fill"></i></div></div>
-  <div id="toast" class="hidden"></div>
+  <div id="toast" class="hidden" role="status" aria-live="polite"></div>
 </div>
 
 <div id="touch" class="hidden">
   <div class="cluster left">
-    <button data-k="left">◀</button><button data-k="right">▶</button>
+    <button data-k="left" aria-label="Steer left">◀</button><button data-k="right" aria-label="Steer right">▶</button>
   </div>
   <div class="cluster right">
-    <button data-k="up" class="big">▲</button><button data-k="down">▼</button>
-    <button data-k="action" class="act">E</button><button data-k="drift">DRIFT</button>
+    <button data-k="up" aria-label="Accelerate" class="big">▲</button><button data-k="down" aria-label="Brake / reverse">▼</button>
+    <button data-k="action" aria-label="Enter or exit vehicle" class="act">E</button><button data-k="drift" aria-label="Handbrake / drift">DRIFT</button>
   </div>
 </div>
 
@@ -60,7 +60,7 @@
 <div id="garage" class="hidden"><div class="panel small">
   <h2>Repair & Paint Garage 🔧</h2>
   <p id="garage-info"></p>
-  <p class="tag" style="font-size:15px;margin:8px 0">Pick a paint color for $150$ — Press a number from 1 to 6</p>
+  <p class="tag" style="font-size:15px;margin:8px 0">Pick a paint color for $150 — Press a number from 1 to 6</p>
   <div id="swatches">
     <span style="background:#d63c2f">1</span><span style="background:#2471c8">2</span>
     <span style="background:#f5b041">3</span><span style="background:#229954">4</span>
@@ -72,6 +72,17 @@
 <div id="busted-screen" class="hidden"><div class="panel small"><h2 class="red">BUSTED!</h2><p id="busted-text"></p><button id="restart">Play Again</button></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  if (typeof THREE === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function () {
+      var note = document.querySelector('#start .note');
+      if (note) note.textContent = 'Could not load the Three.js library — check your connection and reload.';
+      var play = document.getElementById('play');
+      if (play) play.disabled = true;
+    });
+  }
+</script>
+<noscript><p style="text-align:center;padding:20px">The Cars Game needs JavaScript enabled.</p></noscript>
 <script src="js/audio.js?v=20261221-english"></script>
 <script src="js/world.js?v=20261221-english"></script>
 <script src="js/vehicles.js?v=20261221-english"></script>
