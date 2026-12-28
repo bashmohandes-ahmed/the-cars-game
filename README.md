@@ -79,6 +79,13 @@ js/people.js    Pedestrians and police officers
 js/audio.js     Procedural engine, siren and radio audio (WebAudio)
 ```
 
+`js/car.js`, `js/city.js` and `js/game.js` are earlier prototypes (a
+2D-canvas version and an ES-module car builder). They are **not loaded**
+by `index.html`; the live game is the five scripts listed above plus
+Three.js r128 from CDN. Progress (money, wanted level, missions, day
+mode, car colour/health) autosaves to `localStorage` and is validated
+on load, so a corrupt save falls back to safe defaults.
+
 ## Author
 
 **Ahmed Farag** — Computer & Telecommunication Engineering student.
